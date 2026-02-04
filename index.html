@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saint Valentin 💘</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  font-family: 'Arial', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.container {
+  width: 90%;
+  max-width: 400px;
+  background: rgba(0,0,0,0.25);
+  padding: 30px 20px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+h1 {
+  font-size: 2em;
+  margin-bottom: 30px;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+button {
+  padding: 18px;
+  font-size: 1.2em;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+button:active { transform: scale(0.95); }
+
+.yes { background: #ff2e63; color: white; }
+.maybe { background: #ffd166; color: #333; }
+.no {
+  background: #6c757d;
+  color: white;
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: shake 0.3s infinite alternate;
+}
+
+#message { margin-top: 25px; font-size: 1.3em; }
+
+@keyframes shake {
+  from { transform: translateX(-50%) translateX(-2px); }
+  to { transform: translateX(-50%) translateX(2px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Veux-tu être ma Valentine ? 💖</h1>
+
+  <div class="buttons">
+    <button class="yes" onclick="yes()">Oui 😍</button>
+    <button class="maybe" onclick="maybe()">Oui mais pas sûr 🤔</button>
+    <button class="no">Non 😅</button>
+  </div>
+
+  <div id="message"></div>
+</div>
+
+<script>
+const noButton = document.querySelector('.no');
+
+function moveButton() {
+  const padding = 20;
+  const maxX = window.innerWidth - noButton.offsetWidth - padding;
+  const maxY = window.innerHeight - noButton.offsetHeight - padding;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noButton.style.left = x + "px";
+  noButton.style.top = y + "px";
+}
+
+// Le bouton "Non" fuit au survol et au toucher
+noButton.addEventListener('mouseover', moveButton);
+noButton.addEventListener('touchstart', moveButton);
+noButton.addEventListener('click', moveButton);
+
+function yes() {
+  document.getElementById("message").innerHTML =
+    "Yessss 💘💘 J'avais aucun doute 😍<br>Prépare-toi pour une Saint-Valentin magique ✨";
+}
+
+function maybe() {
+  document.getElementById("message").innerHTML =
+    "Hmm… défi accepté 😏💐<br>Je vais te convaincre, promis.";
+}
+</script>
+
+</body>
+</html>
